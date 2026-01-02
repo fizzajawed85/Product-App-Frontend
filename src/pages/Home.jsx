@@ -7,9 +7,9 @@ const Home = () => {
 
   useEffect(() => {
     fetch("https://product-app-backend-one.vercel.app/product") // live backend URL
-      .then((res) => res.json())
-      .then((data) => setProducts(data))
-      .catch((err) => console.error("Error fetching products:", err));
+      .then(res => res.json())
+      .then(data => setProducts(data))
+      .catch(err => console.error("Error fetching products:", err));
   }, []);
 
   return (
@@ -25,9 +25,9 @@ const Home = () => {
         </p>
       </header>
 
-      <main className="grid gap-6 px-4 sm:px-8 pb-10
-        grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {products.map((p) => (
+      <main className="grid gap-8 px-4 sm:px-8 pb-10
+        grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        {products.map(p => (
           <ProductCard key={p.id} product={p} />
         ))}
       </main>
